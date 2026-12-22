@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.local
+
+# Runtime data & snapshots
+data/govtech.db
+data/govtech.db-wal
+data/govtech.db-shm
+data/snapshots/
+data/agy_storage/
+.agy/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

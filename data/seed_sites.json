@@ -1,0 +1,132 @@
+[
+  {
+    "state_code": "GA",
+    "agency_name": "Georgia DOAS (Georgia Procurement Registry)",
+    "portal_name": "Georgia Procurement Registry (GPR)",
+    "base_url": "https://ssl.doas.state.ga.us/gpr/",
+    "search_domains": "ssl.doas.state.ga.us,doas.ga.gov",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Primary statewide procurement portal for Georgia agencies including DHS/DFCS and DPH."
+  },
+  {
+    "state_code": "GA",
+    "agency_name": "Georgia Department of Human Services / DFCS",
+    "portal_name": "GA DHS / DFCS Procurement",
+    "base_url": "https://dhs.georgia.gov/",
+    "search_domains": "dhs.georgia.gov,dfcs.georgia.gov",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Child Welfare, Foster Care, and CCWIS/SHINES related opportunities."
+  },
+  {
+    "state_code": "GA",
+    "agency_name": "Georgia Department of Public Health (DPH)",
+    "portal_name": "GA DPH Official Portal",
+    "base_url": "https://dph.georgia.gov/",
+    "search_domains": "dph.georgia.gov",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Georgia public health systems, disease surveillance, and health IT."
+  },
+  {
+    "state_code": "TX",
+    "agency_name": "Texas Comptroller (ESBD)",
+    "portal_name": "Texas Electronic State Business Daily (ESBD)",
+    "base_url": "https://www.txsmartbuy.com/esbd",
+    "search_domains": "txsmartbuy.com",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Official statewide solicitation portal for Texas agencies."
+  },
+  {
+    "state_code": "TX",
+    "agency_name": "Texas Health and Human Services (HHSC)",
+    "portal_name": "TX HHS Procurement Opportunities",
+    "base_url": "https://www.hhs.texas.gov/business/contracting-hhs/procurement-opportunities",
+    "search_domains": "hhs.texas.gov,dshs.texas.gov",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Texas HHS and Department of State Health Services IT solicitations."
+  },
+  {
+    "state_code": "TX",
+    "agency_name": "Texas Dept. of Family and Protective Services (DFPS)",
+    "portal_name": "TX DFPS Procurement",
+    "base_url": "https://www.dfps.texas.gov/Doing_Business/Procurement/",
+    "search_domains": "dfps.texas.gov",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Texas Child Welfare, IMPACT/CCWIS, and case management IT opportunities."
+  },
+  {
+    "state_code": "FL",
+    "agency_name": "Florida DMS / MyFloridaMarketPlace",
+    "portal_name": "Florida Vendor Information Portal (VIP)",
+    "base_url": "https://vendor.myfloridamarketplace.com/",
+    "search_domains": "vendor.myfloridamarketplace.com,dms.myflorida.com",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Official Florida statewide solicitation portal (often requires login for full attachments)."
+  },
+  {
+    "state_code": "FL",
+    "agency_name": "Florida Department of Health (DOH)",
+    "portal_name": "FL DOH Contracts & Procurement",
+    "base_url": "https://www.floridahealth.gov/",
+    "search_domains": "floridahealth.gov",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Florida Department of Health IT and public health system solicitations."
+  },
+  {
+    "state_code": "FL",
+    "agency_name": "Florida Department of Children and Families (DCF)",
+    "portal_name": "FL DCF Procurement",
+    "base_url": "https://www.myflfamilies.com/about/contracting-opportunities",
+    "search_domains": "myflfamilies.com",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Florida child welfare, CCWIS, and family services case management IT."
+  },
+  {
+    "state_code": "OH",
+    "agency_name": "Ohio DAS (OhioBuys)",
+    "portal_name": "OhioBuys Public Solicitations",
+    "base_url": "https://ohiobuys.ohio.gov/",
+    "search_domains": "ohiobuys.ohio.gov,das.ohio.gov",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Official Ohio state procurement platform."
+  },
+  {
+    "state_code": "OH",
+    "agency_name": "Ohio Department of Children and Youth / ODJFS",
+    "portal_name": "OH DCY & ODJFS Solicitations",
+    "base_url": "https://childrenandyouth.ohio.gov/",
+    "search_domains": "childrenandyouth.ohio.gov,jfs.ohio.gov",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Ohio SACWIS/CCWIS, child welfare, and human services case management RFPs."
+  },
+  {
+    "state_code": "OH",
+    "agency_name": "Ohio Department of Health (ODH)",
+    "portal_name": "OH ODH Procurement",
+    "base_url": "https://odh.ohio.gov/",
+    "search_domains": "odh.ohio.gov",
+    "connector_type": "web_search",
+    "is_active": true,
+    "notes": "Ohio Department of Health public health IT and data systems."
+  },
+  {
+    "state_code": "US",
+    "agency_name": "US Federal / SAM.gov",
+    "portal_name": "SAM.gov Contract Opportunities",
+    "base_url": "https://api.sam.gov/opportunities/v2/search",
+    "search_domains": "sam.gov",
+    "connector_type": "sam_gov_api",
+    "is_active": true,
+    "notes": "Official federal contract opportunities API (requires SAM_GOV_API_KEY in .env; falls back to web search if unset)."
+  }
+]

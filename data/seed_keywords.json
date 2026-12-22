@@ -1,0 +1,65 @@
+[
+  {
+    "term": "Child Welfare",
+    "category": "Child Welfare",
+    "match_type": "include",
+    "synonyms": "foster care,child protective services,CPS,family preservation,adoption",
+    "is_active": true
+  },
+  {
+    "term": "Case Management",
+    "category": "Case Management",
+    "match_type": "include",
+    "synonyms": "case tracking,intake management,client case management,enterprise case management",
+    "is_active": true
+  },
+  {
+    "term": "CCWIS",
+    "category": "Child Welfare",
+    "match_type": "include",
+    "synonyms": "SACWIS,Comprehensive Child Welfare Information System,Title IV-E system",
+    "is_active": true
+  },
+  {
+    "term": "Department of Health",
+    "category": "Public Health IT",
+    "match_type": "include",
+    "synonyms": "DOH,DPH,ODH,HHS,public health system,health informatics",
+    "is_active": true
+  },
+  {
+    "term": "Medicaid Eligibility",
+    "category": "Health & Human Services IT",
+    "match_type": "include",
+    "synonyms": "MMIS,MES,integrated eligibility,benefits system,SNAP TANF eligibility",
+    "is_active": true
+  },
+  {
+    "term": "Immunization Registry",
+    "category": "Public Health IT",
+    "match_type": "include",
+    "synonyms": "IIS,disease surveillance,vital records,electronic health record,EHR",
+    "is_active": true
+  },
+  {
+    "term": "janitorial",
+    "category": "Noise Filter",
+    "match_type": "exclude",
+    "synonyms": "custodial,lawn care,landscaping",
+    "is_active": true
+  },
+  {
+    "term": "medical supplies",
+    "category": "Noise Filter",
+    "match_type": "exclude",
+    "synonyms": "PPE,syringes,gloves,pharmaceuticals,ambulance",
+    "is_active": true
+  },
+  {
+    "term": "building construction",
+    "category": "Noise Filter",
+    "match_type": "exclude",
+    "synonyms": "HVAC,roofing,paving,plumbing",
+    "is_active": true
+  }
+]

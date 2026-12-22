@@ -1,0 +1,121 @@
+[
+  {
+    "key": "ccwis_implementations",
+    "label": "CCWIS Implementations Completed (2+)",
+    "category": "experience",
+    "has_qualification": "yes",
+    "details": "2 full CCWIS implementations completed."
+  },
+  {
+    "key": "child_welfare_case_mgmt",
+    "label": "Child Welfare & Case Management Experience",
+    "category": "experience",
+    "has_qualification": "yes",
+    "details": "Proven delivery across state child welfare and enterprise case management platforms."
+  },
+  {
+    "key": "women_owned",
+    "label": "Women-Owned Business (WOSB / WBE)",
+    "category": "certification",
+    "has_qualification": "no",
+    "details": "Update to 'yes' if certified WOSB/WBE; otherwise mandatory WOSB solicitations are highlighted as gaps."
+  },
+  {
+    "key": "mbe",
+    "label": "Minority-Owned Business Enterprise (MBE)",
+    "category": "certification",
+    "has_qualification": "no",
+    "details": "State/federal MBE certification."
+  },
+  {
+    "key": "dbe",
+    "label": "Disadvantaged Business Enterprise (DBE)",
+    "category": "certification",
+    "has_qualification": "no",
+    "details": "DBE certification."
+  },
+  {
+    "key": "sbe",
+    "label": "Small Business Enterprise (SBE)",
+    "category": "certification",
+    "has_qualification": "no",
+    "details": "SBA or state Small Business designation."
+  },
+  {
+    "key": "sba_8a",
+    "label": "SBA 8(a) Business Development",
+    "category": "certification",
+    "has_qualification": "no",
+    "details": "Federal 8(a) sole-source / set-aside eligibility."
+  },
+  {
+    "key": "hubzone",
+    "label": "HUBZone Certified",
+    "category": "certification",
+    "has_qualification": "no",
+    "details": "SBA HUBZone certification."
+  },
+  {
+    "key": "sdvosb",
+    "label": "Service-Disabled Veteran-Owned (SDVOSB)",
+    "category": "certification",
+    "has_qualification": "no",
+    "details": "Veteran/SDVOSB certification."
+  },
+  {
+    "key": "hipaa_compliant",
+    "label": "HIPAA / HITECH Compliance",
+    "category": "compliance",
+    "has_qualification": "partial",
+    "details": "Confirm HIPAA BAA & security controls readiness."
+  },
+  {
+    "key": "soc2_type2",
+    "label": "SOC 2 Type II Attestation",
+    "category": "compliance",
+    "has_qualification": "partial",
+    "details": "Confirm current SOC 2 Type II report availability."
+  },
+  {
+    "key": "fedramp",
+    "label": "FedRAMP / StateRAMP Authorized Cloud",
+    "category": "compliance",
+    "has_qualification": "no",
+    "details": "Required for some federal/state SaaS hosting contracts."
+  },
+  {
+    "key": "us_based_team",
+    "label": "US-Based / Onshore Delivery & Data Residency",
+    "category": "capacity",
+    "has_qualification": "yes",
+    "details": "US-based project delivery and domestic data hosting."
+  },
+  {
+    "key": "ga_vendor_reg",
+    "label": "Georgia State Vendor Registration (Team Georgia)",
+    "category": "registration",
+    "has_qualification": "partial",
+    "details": "Verify active Team Georgia Marketplace supplier registration."
+  },
+  {
+    "key": "tx_vendor_reg",
+    "label": "Texas CMBL / DIR Vendor Registration",
+    "category": "registration",
+    "has_qualification": "partial",
+    "details": "Verify Texas CMBL / DIR cooperative contract status."
+  },
+  {
+    "key": "fl_vendor_reg",
+    "label": "Florida MFMP Vendor Registration",
+    "category": "registration",
+    "has_qualification": "partial",
+    "details": "Verify MyFloridaMarketPlace vendor registration."
+  },
+  {
+    "key": "oh_vendor_reg",
+    "label": "OhioBuys Supplier Registration",
+    "category": "registration",
+    "has_qualification": "partial",
+    "details": "Verify OhioBuys / STS supplier registration."
+  }
+]

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GovTech-Agent — US Health & Child Welfare Opportunity Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">GT</div>
+        <div>
+          <h1>GovTech-Agent</h1>
+          <p class="subtitle">US Dept. of Health &amp; Child Welfare IT Opportunity Agent (Google Antigravity SDK)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="apiKeyStatus" class="status-pill">Checking setup...</span>
+        <button id="quickScanBtn" class="btn btn-primary">Run Active Scan</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="opportunities">Opportunities</button>
+      <button class="tab" data-tab="sites">Research Sites</button>
+      <button class="tab" data-tab="keywords">Keywords</button>
+      <button class="tab" data-tab="qualifications">Org Qualifications</button>
+      <button class="tab" data-tab="scans">Scans &amp; AI Assistant</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: OPPORTUNITIES -->
+    <section id="tab-opportunities" class="tab-panel active">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <input type="text" id="filterSearch" placeholder="Search title, agency, solicitation ID..." />
+          <select id="filterState">
+            <option value="">All States</option>
+          </select>
+          <select id="filterAlert">
+            <option value="">All Highlight Levels</option>
+            <option value="blocker">MANDATORY GAP (Red)</option>
+            <option value="warning">VERIFY IN PDF / MANUAL</option>
+            <option value="info">GOAL / PREFERENCE</option>
+            <option value="clear">QUALIFIED MATCH</option>
+          </select>
+          <select id="filterType">
+            <option value="">All Types</option>
+            <option value="RFP">RFP</option>
+            <option value="RFQ">RFQ</option>
+            <option value="RFI">RFI</option>
+            <option value="Sources Sought">Sources Sought</option>
+          </select>
+          <select id="filterStatus">
+            <option value="">All Workflow Statuses</option>
+            <option value="New">New</option>
+            <option value="Reviewing">Reviewing</option>
+            <option value="Pursuing">Pursuing</option>
+            <option value="No-Bid">No-Bid</option>
+          </select>
+          <input type="number" id="filterMinScore" min="0" max="100" placeholder="Min Fit" style="max-width: 100px;" />
+          <button id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+        </div>
+      </div>
+
+      <div id="opportunitiesList" class="opp-list"></div>
+    </section>
+
+    <!-- TAB 2: RESEARCH SITES -->
+    <section id="tab-sites" class="tab-panel">
+      <div class="split-header">
+        <div>
+          <h2>Official Research Sites</h2>
+          <p class="muted">Seeded with GA, TX, FL, OH &amp; SAM.gov. Add state portals incrementally or load the 20-state expansion template.</p>
+        </div>
+        <div class="btn-group">
+          <button id="loadStateTemplateBtn" class="btn btn-secondary">+ Load 20-State Template</button>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <h3>Add Research Site</h3>
+        <form id="addSiteForm" class="grid-form">
+          <input name="state_code" placeholder="State (e.g. GA, CA, US)" maxlength="10" required />
+          <input name="agency_name" placeholder="Agency (e.g. GA Dept. of Public Health)" required />
+          <input name="portal_name" placeholder="Portal Name (e.g. Georgia Procurement Registry)" required />
+          <input name="base_url" type="url" placeholder="https://..." required />
+          <input name="search_domains" placeholder="Search domains (comma-separated, e.g. dph.georgia.gov)" />
+          <select name="connector_type">
+            <option value="web_search">Web Search + Fetch</option>
+            <option value="html_list">Direct HTML List</option>
+            <option value="sam_gov_api">SAM.gov API</option>
+            <option value="manual_review">Manual Portal Flag</option>
+          </select>
+          <input name="notes" placeholder="Notes (optional)" />
+          <button type="submit" class="btn btn-primary">Add Site</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Active</th>
+              <th>State</th>
+              <th>Agency &amp; Portal</th>
+              <th>Domains</th>
+              <th>Connector</th>
+              <th>Last Scanned</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="sitesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: KEYWORDS -->
+    <section id="tab-keywords" class="tab-panel">
+      <div class="split-header">
+        <div>
+          <h2>Keywords &amp; Noise Filters</h2>
+          <p class="muted">Incrementally manage include terms (Child Welfare, Case Management, CCWIS, DOH) and exclude filters.</p>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <h3>Add Keyword</h3>
+        <form id="addKeywordForm" class="grid-form">
+          <input name="term" placeholder="Keyword term (e.g. Foster Care IT)" required />
+          <input name="category" placeholder="Category (e.g. Child Welfare)" value="Child Welfare" />
+          <select name="match_type">
+            <option value="include">Include</option>
+            <option value="exclude">Exclude (Noise Filter)</option>
+          </select>
+          <input name="synonyms" placeholder="Synonyms (comma-separated)" />
+          <button type="submit" class="btn btn-primary">Add Keyword</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Active</th>
+              <th>Type</th>
+              <th>Term</th>
+              <th>Category</th>
+              <th>Synonyms</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="keywordsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: ORG QUALIFICATIONS -->
+    <section id="tab-qualifications" class="tab-panel">
+      <div class="split-header">
+        <div>
+          <h2>Organizational Qualifications Profile</h2>
+          <p class="muted">Pre-populated with your <strong>2 CCWIS implementations completed</strong>. Toggling any qualification immediately re-scores and re-highlights existing opportunities.</p>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <h3>Add Custom Qualification</h3>
+        <form id="addQualForm" class="grid-form">
+          <input name="key" placeholder="Unique key (e.g. texas_hub)" required />
+          <input name="label" placeholder="Label (e.g. Texas HUB Certified)" required />
+          <select name="category">
+            <option value="certification">Certification</option>
+            <option value="experience">Experience</option>
+            <option value="compliance">Compliance</option>
+            <option value="registration">State Registration</option>
+            <option value="capacity">Capacity</option>
+          </select>
+          <select name="has_qualification">
+            <option value="yes">Yes (Qualified)</option>
+            <option value="partial">Partial / In Progress</option>
+            <option value="no">No</option>
+          </select>
+          <input name="details" placeholder="Evidence or notes" />
+          <button type="submit" class="btn btn-primary">Add Qualification</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Qualification</th>
+              <th>Status</th>
+              <th>Details / Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="qualsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: SCANS & ASSISTANT -->
+    <section id="tab-scans" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <h3>Launch Targeted Scan</h3>
+          <p class="muted">Runs the Google Antigravity SDK Discovery + Qualification Evaluator pipeline on active sites.</p>
+          <form id="runScanForm" class="stack-form">
+            <label>Filter States (comma-separated, leave blank for all active states)</label>
+            <input name="state_codes" placeholder="e.g. GA, TX, FL, OH" />
+            <label>Max Results Per Site</label>
+            <input name="max_results_per_site" type="number" min="1" max="50" value="8" />
+            <button type="submit" class="btn btn-primary">Start Scan</button>
+          </form>
+
+          <h3 style="margin-top: 24px;">Scan History</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Status</th>
+                <th>Scope</th>
+                <th>New / Updated</th>
+                <th>Manual Flags</th>
+              </tr>
+            </thead>
+            <tbody id="scansTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>AGY Research Assistant</h3>
+          <p class="muted">Ask ad-hoc questions about your state targets, keywords, or inspect a solicitation URL.</p>
+          <div id="assistantLog" class="assistant-log">
+            <div class="assistant-msg system">Ready. Example: "Summarize active Georgia sites and check how our 2 CCWIS implementations align."</div>
+          </div>
+          <form id="assistantForm" class="assistant-form">
+            <input id="assistantInput" placeholder="Ask the GovTech AGY agent..." required />
+            <button type="submit" class="btn btn-primary">Ask</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- OPPORTUNITY DETAIL DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="oppDrawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 id="drawerTitle">Opportunity Details</h2>
+      <button id="closeDrawerBtn" class="btn btn-secondary">Close</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
